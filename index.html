@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="현재 위치나 선택한 장소에서 목적지까지 자전거도로를 우선해 경로를 표시하는 여행 지도"
+    />
+    <title>Bicycle Trip Map</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIINfQxI4gxgkAHo9dXfIhT4hWWnyKZXnpiw="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="map-stage" aria-label="자전거 경로 지도">
+        <div id="map"></div>
+
+        <div class="map-toolbar" aria-label="지도 도구">
+          <button class="icon-button" type="button" id="locateButton" title="내 위치로 출발점 설정" aria-label="내 위치로 출발점 설정">
+            <span aria-hidden="true">GPS</span>
+          </button>
+          <button class="icon-button" type="button" id="fitButton" title="경로 전체 보기" aria-label="경로 전체 보기">
+            <span aria-hidden="true">FIT</span>
+          </button>
+          <button class="icon-button" type="button" id="clearButton" title="경로 지우기" aria-label="경로 지우기">
+            <span aria-hidden="true">CLR</span>
+          </button>
+        </div>
+
+        <div class="map-hint" id="mapHint">지도를 눌러 출발점 또는 도착점을 지정할 수 있습니다.</div>
+      </section>
+
+      <aside class="route-panel" aria-label="경로 설정">
+        <header class="panel-header">
+          <p class="eyebrow">Bicycle Trip Map</p>
+          <h1>자전거도로 우선 경로</h1>
+          <p class="panel-copy">출발지와 목적지를 검색하거나 지도에서 찍으면 자전거 프로필로 경로를 계산합니다.</p>
+        </header>
+
+        <section class="search-card" aria-label="출발지와 목적지 입력">
+          <div class="field-block">
+            <label for="startInput">출발</label>
+            <div class="input-row">
+              <input id="startInput" type="search" placeholder="예: 서울역, 한강공원" autocomplete="off" />
+              <button type="button" id="searchStartButton">검색</button>
+            </div>
+            <div class="choice-row">
+              <button class="ghost-button active" type="button" id="pickStartButton">지도에서 출발 선택</button>
+              <button class="ghost-button" type="button" id="useLocationButton">내 위치 사용</button>
+            </div>
+            <div class="result-list" id="startResults" aria-live="polite"></div>
+          </div>
+
+          <div class="field-block">
+            <label for="endInput">도착</label>
+            <div class="input-row">
+              <input id="endInput" type="search" placeholder="예: 부산역, 낙동강하굿둑" autocomplete="off" />
+              <button type="button" id="searchEndButton">검색</button>
+            </div>
+            <div class="choice-row">
+              <button class="ghost-button" type="button" id="pickEndButton">지도에서 도착 선택</button>
+            </div>
+            <div class="result-list" id="endResults" aria-live="polite"></div>
+          </div>
+
+          <button class="primary-button" type="button" id="routeButton">자전거 경로 찾기</button>
+          <p class="tiny-note">공개 OSM 기반 서비스라 장거리나 사용량이 많은 시간대에는 응답이 느릴 수 있습니다.</p>
+        </section>
+
+        <section class="summary-grid" aria-label="경로 요약">
+          <article>
+            <span>거리</span>
+            <strong id="distanceValue">-</strong>
+          </article>
+          <article>
+            <span>예상 시간</span>
+            <strong id="durationValue">-</strong>
+          </article>
+          <article>
+            <span>경로 상태</span>
+            <strong id="statusValue">대기</strong>
+          </article>
+        </section>
+
+        <section class="tool-card" aria-label="추가 도구">
+          <label class="toggle-row" for="cycleLayerToggle">
+            <input id="cycleLayerToggle" type="checkbox" checked />
+            <span>주변 자전거도로 표시</span>
+          </label>
+          <div class="button-grid">
+            <button type="button" id="downloadGpxButton" disabled>GPX 다운로드</button>
+            <button type="button" id="copySummaryButton" disabled>요약 복사</button>
+          </div>
+        </section>
+
+        <section class="directions-card" aria-label="길 안내">
+          <div class="section-title">
+            <h2>길 안내</h2>
+            <span id="stepCount">0개 구간</span>
+          </div>
+          <ol id="directionsList" class="directions-list">
+            <li class="empty-state">경로를 만들면 주요 회전 안내가 여기에 표시됩니다.</li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
